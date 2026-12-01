@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Un Jardín Para Rosmely 🌷</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;font-family:Georgia,serif;background:linear-gradient(#ff9a8b,#ffb75e,#ffe66d);min-height:100vh;overflow-x:hidden}
+#top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);padding:12px 12px 10px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+h1{margin:0;font-size:22px;color:#b1003a;line-height:1.1}
+#progreso{margin:8px auto 0;background:#b1003a;color:#fff;display:inline-block;padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold}
+#mensaje{background:#fff;margin:12px;border-radius:16px;padding:14px;font-size:17px;line-height:1.5;text-align:center;color:#333;box-shadow:0 4px 12px rgba(0,0,0,.15);min-height:62px}
+#mensaje b{color:#b1003a}
+#instruccion{text-align:center;font-size:13px;color:#5a2a00;margin:0 12px;opacity:.9}
+#jardin{display:flex;gap:14px;overflow-x:auto;padding:18px 14px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.maceta{flex:0 0 78vw;max-width:300px;scroll-snap-align:center;background:#fff;border-radius:22px;padding:14px 14px 18px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.18);position:relative}
+.num{position:absolute;top:10px;right:12px;background:#ffe66d;color:#7a2a00;font-weight:bold;font-size:12px;padding:3px 9px;border-radius:20px}
+.tierra{height:180px;background:linear-gradient(#8a5a2b,#6d4420);border-radius:0 0 16px 16px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;overflow:hidden}
+.planta{font-size:72px;line-height:1;transition:transform .3s;cursor:pointer;min-width:90px;min-height:90px;display:flex;align-items:flex-end;justify-content:center}
+.planta.vacia{font-size:30px;color:#fff;opacity:.6}
+.planta.semilla{animation:latido 1s infinite}
+.planta.capullo{animation:latido2 .8s infinite}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes latido2{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.estado{margin-top:10px;font-size:15px;color:#555;min-height:22px}
+.frase{margin-top:8px;background:#fff0f3;border-radius:12px;padding:10px 8px;font-size:17px;color:#c2185b;font-weight:bold;min-height:44px;line-height:1.35;display:none}
+.frase.mostrar{display:block}
+#botones{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;box-shadow:0 -3px 12px rgba(0,0,0,.15)}
+.btn{flex:1;padding:14px 6px;border-radius:16px;border:3px solid #fff;font-size:16px;font-weight:bold;color:#fff;cursor:pointer}
+.btn.activo{box-shadow:0 0 0 3px #ffe66d;transform:scale(1.03)}
+#btnSemilla{background:#6d4c41}
+#btnRegar{background:#0288d1}
+#espacio{height:90px}
+#final{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+#final-card{background:#fff8f0;color:#333;padding:26px;border-radius:22px;max-width:460px;margin:16px auto;font-size:18px;line-height:1.75}
+#final-card h2{text-align:center;color:#b1003a;margin:0 0 10px;font-size:27px;line-height:1.2}
+#final-card h3{color:#b1003a;text-align:center;font-size:22px}
+.recuerdo{background:#fff;border-left:4px solid #ff4d6d;padding:11px 13px;border-radius:10px;margin:11px 0;font-style:italic}
+.btnFinal{width:100%;padding:15px;font-size:18px;background:#b1003a;color:#fff;border:none;border-radius:30px;margin-top:12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="top">
+<h1>🌷 Un Jardín Para Usted, Rosmely</h1>
+<div id="progreso">🌱 Florecidas: 0 / 12</div>
+</div>
+
+<div id="mensaje"><b>Hola amorcito 💕</b><br>Vamos a hacer un jardincito, solo usted y yo.</div>
+<p id="instruccion">👉 Deslizá a la derecha para ver la siguiente maceta</p>
+
+<div id="jardin"></div>
+<div id="espacio"></div>
+
+<div id="botones">
+<button id="btnSemilla" class="btn" type="button">🌰<br>SEMILLAS</button>
+<button id="btnRegar" class="btn" type="button">💧<br>REGADERA</button>
+</div>
+
+<div id="final"><div id="final-card">
+<h2>🌸 ¡Nuestro Jardín Floreció! 🌸</h2>
+<p style="text-align:center"><b>Para usted, mi amorcito.</b></p>
+
+<p>Amorcito, ¿se acuerda cuando todo esto estaba vacío? Así estaba mi corazón antes de conocerla.</p>
+
+<p>Porque <b>usted me gustó desde que la vi.</b> Su sonrisa, su carita tan linda, su forma de ser tan dulce. Desde ese día supe que usted era especial, y empecé a enamorarme de usted sin darme cuenta.</p>
+
+<div class="recuerdo">Por eso en los primeros días yo era tan aplicado. Era el primero en responder, entregaba todo, hasta terminaba la tarea en clases. Todo para que usted me notara, porque me encantaba verla y estar cerca de usted.</div>
+
+<p>Y un día le escribí un “Hola”. Y cuando regresé ¡tenía ocho mensajes de usted! Ahí supe que algo bonito estaba empezando entre nosotros dos. Mi corazón latía rapidísimo.</p>
+
+<p>Y luego descubrió que yo era Ángel. Y empezamos a bromear, a hablar todos los días, a reírnos juntos. Y cada día yo me enamoraba más de usted.</p>
+
+<p>Me acuerdo que le dije: <i>“¿Qué apostamos a que la hago reír?”</i> Y empecé a platicar con usted hasta que la hice reír. Y le dije: <i>“Ya gané, ¿qué me va a dar?”</i> Y seguimos hablando, felices, solo usted y yo.</p>
+
+<div class="recuerdo">A eso de las dos de la mañana estábamos hablando sin darnos cuenta de la hora. Solo usted y yo, hablando de todo. Y me preguntó si yo tomaba. Y le dije que no, que a lo único que le hacía era a la Shakalaka. Y me dijo: “Entonces eso se ganó por hacerme reír”. Y le dije que fuera, pero una de chocolate. Y al siguiente día usted me dio una, nada más que bien batida porque andaba corriendo con ella. Y nos reímos un montón, solo nosotros dos.</div>
+
+<p>Ese día amanecimos hablando. Y ya luego usted me escribía en la mañana diciéndome buenos días. Y eso me alegraba todo el día, amorcito. Solo con ver su mensaje, ya mi día era bonito.</p>
+
+<p>Y desde ahí noté que yo le gustaba. Y empecé a coquetearle, a decirle piropos, porque usted se merece todos los piropos del mundo. Y cada vez que usted me respondía, yo me enamoraba más.</p>
+
+<p>Y un día usted me hizo ojitos. Y yo a cada rato disimulaba solo para verla más de cerca, porque me encantaba verla. Y sentía que usted también me miraba con ese cariño tan lindo.</p>
+
+<p>Ese día al regresar me puso usted: <i>“Qué hermoso se ve estudiando, más esa voz que tiene”.</i> Y yo me quedé así 🥹, con el corazón a mil, tan feliz. Ahí supe que usted también se estaba enamorando de mí.</p>
+
+<p>Y le dije: <b>“Rosmely, ¿yo le gusto?”</b> Y me dijo con esa voz tan linda: <i>“Es que es su voz, me desconcentra y me pone nervioso. Y me dan ganas que me dijera amor con esa voz”.</i></p>
+
+<p>Y me confesó que yo le gusté desde el día que nos presentamos. Que desde ese día usted también ya se estaba enamorando de mí. Y me dijo que ese día lo primero que pensó fue:</p>
+
+<h3>“Ya conseguí a mi Angelito” ✨</h3>
+
+<p>Y yo, amorcito, desde ese día supe que usted era mi jardín entero. Mi flor más bonita. Que nos enamoramos los dos, al mismo tiempo, sin decirnos nada.</p>
+
+<p>Por eso hoy le regalo estos 12 tulipanes. Cada uno es una sonrisa suya, una risa, una Shakalaka, un ojito, una voz tan linda, un buenos días. Cada uno es un pedacito de cómo me enamoré de usted y usted de mí.</p>
+
+<p>Y si hoy usted está leyendo esto, es porque este jardín floreció gracias a usted. Porque usted lo regó con su amor, con sus mensajes, con su risa, con su cariño.</p>
+
+<p>Gracias por existir, amorcito. Gracias por elegirme. Gracias por ser mi Rosmely.</p>
+
+<p style="text-align:center"><b>Nuestra fecha: 10 de Marzo ❤️</b><br>La fecha en que mi corazón encontró su hogar.</p>
+
+<p style="text-align:right">Con todo mi amor,<br><b>Su Angelito</b></p>
+
+<button class="btnFinal" onclick="alert('🌸🌷🌹 Te amo, Rosmely ❤️')">Te amo ❤️</button>
+</div></div>
+
+<script>
+var jardin=document.getElementById('jardin');
+var mensaje=document.getElementById('mensaje');
+var progreso=document.getElementById('progreso');
+var btnS=document.getElementById('btnSemilla');
+var btnR=document.getElementById('btnRegar');
+var modo='';
+var florecidas=0;
+var total=12;
+var frases=["Eres bellísima, amorcito ❤️","Eres mi sol en las mañanas ☀️","Me encanta tu sonrisa 😊","Eres mi lugar favorito 🌍","Eres mi sueño hecho realidad ✨","Amo tu voz, me enamora 🎤","Amo tus ojitos tan lindos 👀","Amo tus buenos días 🌅","Amo hacerte reír 😂","Eres mi 10 de Marzo favorito 📅","Eres mi Shakalaka de chocolate 🍫","Y al final, siempre eres tú, mi Rosmely ❤️"];
+var macetas=[];
+function mostrar(t){mensaje.innerHTML=t}
+function elegir(m){
+  modo=m;
+  btnS.classList.toggle('activo',m==='semilla');
+  btnR.classList.toggle('activo',m==='regar');
+}
+btnS.onclick=function(){elegir('semilla'); mostrar('<b>Paso 1:</b> Ahora tocá la maceta vacía para sembrar 🌰')};
+btnR.onclick=function(){elegir('regar'); mostrar('<b>Paso 2:</b> Ahora tocá la semillita para regarla 💧')};
+for(var i=0;i<total;i++){
+  var d=document.createElement('div');
+  d.className='maceta';
+  d.innerHTML='<div class="num">'+(i+1)+' / 12</div><div class="tierra"><div class="planta vacia">Toca aquí<br>para sembrar</div></div><div class="estado">Maceta vacía 🌱</div><div class="frase"></div>';
+  (function(idx, el){
+    var planta=el.querySelector('.planta');
+    var estado=el.querySelector('.estado');
+    var fraseEl=el.querySelector('.frase');
+    var obj={el:el, planta:planta, estado:estado, fraseEl:fraseEl, estadoActual:'vacia', idx:idx};
+    macetas.push(obj);
+    planta.onclick=function(){
+      if(obj.estadoActual==='vacia'){
+        if(modo!=='semilla'){ mostrar('Primero tocá <b>SEMILLAS 🌰</b> y luego tocá la maceta'); elegir('semilla'); return; }
+        obj.estadoActual='semilla';
+        planta.textContent='🌰';
+        planta.classList.remove('vacia'); planta.classList.add('semilla');
+        estado.textContent='¡Sembrada! Ahora regala 💧';
+        mostrar('<b>¡Se sembró! 🌱</b><br>Ahora tocá <b>REGADERA 💧</b> y tocá la semillita');
+        elegir('regar');
+      }
+      else if(obj.estadoActual==='semilla'){
+        if(modo!=='regar'){ mostrar('Ahora tocá <b>REGADERA 💧</b> para regar'); elegir('regar'); return; }
+        obj.estadoActual='regando';
+        planta.textContent='🌱';
+        estado.textContent='Regando... 💧';
+        mostrar('Regando... 💧 Esperá un poquito');
+        setTimeout(function(){ planta.textContent='🌿'; },600);
+        setTimeout(function(){
+          planta.textContent='🌷';
+          planta.classList.remove('semilla'); planta.classList.add('capullo');
+          estado.textContent='¡Es capullo! 🌷';
+          mostrar('¡Ya es capullo! 🌷 Esperá... va a florecer ✨');
+        },1200);
+        setTimeout(function(){
+          var flores=['🌷','🌹','🌸','🌺','💐'];
+          planta.textContent=flores[idx%5];
+          planta.classList.remove('capullo');
+          obj.estadoActual='flor';
+          estado.textContent='¡Floreció! 🌸';
+          fraseEl.textContent='“'+frases[idx]+'”';
+          fraseEl.classList.add('mostrar');
+          florecidas++;
+          progreso.textContent='🌱 Florecidas: '+florecidas+' / 12';
+          mostrar('<b>🌸 ¡FLORECIÓ! '+florecidas+'/12 🌸</b><br>“'+frases[idx]+'”');
+          if(florecidas>=total){
+            setTimeout(function(){
+              document.getElementById('final').style.display='block';
+            },1500);
+          } else {
+            setTimeout(function(){
+              elegir('semilla');
+              mostrar('<b>¡Muy bien amorcito!</b><br>Deslizá a la derecha 👉 y sembrá la siguiente<br>La frase de esta flor ya quedó guardada 🌸');
+              var sig=macetas[idx+1];
+              if(sig) sig.el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+            },2600);
+          }
+        },2200);
+      }
+      else if(obj.estadoActual==='flor'){
+        mostrar('<b>Flor '+(idx+1)+' 🌸</b><br>“'+frases[idx]+'”');
+      }
+      else {
+        mostrar('Esperá un poquito... ya casi florece 💧');
+      }
+    };
+  })(i,d);
+  jardin.appendChild(d);
+}
+setTimeout(function(){ mostrar('<b>Paso 1:</b><br>Tocá <b>SEMILLAS 🌰</b> y luego tocá la primera maceta'); elegir('semilla'); },1200);
+</script>
+</body>
+</html>
